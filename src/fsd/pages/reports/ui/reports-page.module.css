@@ -1,0 +1,984 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header p,
+.header h1,
+.header span {
+  margin: 0;
+}
+
+.header p {
+  color: var(--primary);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin-top: 6px;
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: 0;
+}
+
+.header span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.header button,
+.filters > button,
+.documentCard footer a,
+.secondaryButton {
+  display: inline-flex;
+  min-height: var(--field-height);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 900;
+  padding: 0 16px;
+}
+
+.secondaryButton {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tabs,
+.filters,
+.totals,
+.accessNotice,
+.clientProducts,
+.documents,
+.chartPanel {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 7%, transparent), transparent 46%),
+    var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+}
+
+.tabs button {
+  display: flex;
+  min-height: 70px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel-muted);
+  color: var(--text);
+  padding: 0 16px;
+}
+
+.tabs span {
+  font-weight: 900;
+  text-align: left;
+}
+
+.tabs strong {
+  display: grid;
+  min-width: 34px;
+  min-height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--surface);
+}
+
+.tabs .activeTab {
+  border-color: color-mix(in srgb, var(--primary) 60%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 24%, transparent), color-mix(in srgb, var(--cyan) 10%, transparent)),
+    var(--panel-muted);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  padding: 18px;
+}
+
+.filters label {
+  display: grid;
+  gap: 8px;
+}
+
+.filters span,
+.totals span,
+.documentCard span,
+.documentsHead p {
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-height: var(--field-height);
+  border: 1px solid var(--border);
+  border-radius: var(--field-radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 14px;
+}
+
+.filters .period,
+.filters .searchField {
+  grid-column: span 2;
+}
+
+.filters > .quickFilter {
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border));
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.filters > .clearFilter {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.reportPanel {
+  print-color-adjust: exact;
+}
+
+.period {
+  display: grid;
+  gap: 8px;
+}
+
+.period > div,
+.period section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.period button {
+  display: grid;
+  min-width: 34px;
+  min-height: 34px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 900;
+}
+
+.period .activePeriod {
+  border-color: var(--primary);
+  background: var(--crm-accent-soft);
+}
+
+.period section {
+  min-height: 46px;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 6px;
+}
+
+.period section strong {
+  text-align: center;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.totals article {
+  display: grid;
+  gap: 8px;
+  min-height: 108px;
+  align-content: center;
+  border-right: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent),
+    var(--panel-strong);
+  padding: 18px;
+}
+
+.totals article:last-child {
+  border-right: 0;
+}
+
+.totals strong {
+  font-size: clamp(20px, 2vw, 30px);
+}
+
+.accessNotice {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+}
+
+.accessNotice strong {
+  color: var(--primary);
+  font-size: 15px;
+}
+
+.accessNotice span {
+  color: var(--muted);
+  font-weight: 850;
+  line-height: 1.45;
+}
+
+.chartPanel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.chartPanel h2,
+.chartPanel p {
+  margin: 0;
+}
+
+.chartPanel p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.chart {
+  min-height: 280px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent),
+    var(--surface);
+  padding: 12px;
+}
+
+.documents {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.clientProducts {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.productFilter {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.productFilter label {
+  display: grid;
+  gap: 8px;
+}
+
+.productFilter span {
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.productFilter input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 14px;
+}
+
+.productFilter button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 900;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.documentsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.documentsHead h2,
+.documentsHead p {
+  margin: 0;
+}
+
+.documentsHead p {
+  margin-top: 4px;
+}
+
+.documentList {
+  display: grid;
+  gap: 16px;
+}
+
+.documentCard {
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--primary);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(79, 140, 255, 0.08), transparent 48%),
+    var(--panel-muted);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.docHeader {
+  display: grid;
+  gap: 10px;
+}
+
+.docMoney,
+.docPeople > div,
+.meta,
+.products {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.docBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.docNumber {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.docInline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.docInline > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.docInline > b {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.docMoney {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 12px 14px;
+}
+
+.docAmount {
+  display: grid;
+  gap: 2px;
+}
+
+.docAmount strong {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.docProfit {
+  display: grid;
+  gap: 2px;
+}
+
+.docProfit strong {
+  font-size: 16px;
+}
+
+.docPay {
+  margin-left: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--panel-muted);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.docPeople {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.docPeople > div {
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  padding: 10px 14px;
+}
+
+.documentCard strong {
+  overflow-wrap: anywhere;
+}
+
+.documentCard small {
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding: 12px;
+}
+
+.products {
+  overflow: auto;
+}
+
+.products table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.products th,
+.products td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  text-align: left;
+}
+
+.products th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.products td:nth-child(3),
+.products td:nth-child(4),
+.products td:nth-child(5) {
+  text-align: right;
+}
+
+.currencyHint {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tableActionIcon,
+.secondaryIcon {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.documentCard footer .secondaryIcon {
+  min-height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.tableActionIcon:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.secondaryIcon:hover,
+.tableActionIcon:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.documentCard footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.documentActions {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.menuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.actionMenu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 41;
+  display: grid;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.actionMenu button,
+.actionMenu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actionMenu button:hover,
+.actionMenu a:hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+.tableAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  padding: 8px 10px;
+}
+
+.tableActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mutedCell {
+  color: var(--muted);
+}
+
+.printReport {
+  display: none;
+}
+
+.printSheet,
+.waybillSheet {
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 8mm;
+  margin: 0 auto;
+  background: white;
+  color: black;
+  font-family: Arial, sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.printSheet h1 {
+  margin: 0 0 8px;
+  color: #111;
+  font-size: 22px;
+  text-align: center;
+}
+
+.printSheet > p {
+  margin: 0 0 14px;
+  color: #111;
+  text-align: center;
+}
+
+.printPaymentSummary {
+  margin: 0 0 14px;
+  border: 1px solid #2f2f2f;
+}
+
+.printPaymentSummary h2 {
+  margin: 0;
+  background: #c9c9c9 !important;
+  color: #111 !important;
+  font-size: 13px;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.printPaymentList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.printPaymentList p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  border-right: 1px solid #2f2f2f;
+  border-top: 1px solid #2f2f2f;
+  color: #111;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.printPaymentList p:nth-child(3n) {
+  border-right: 0;
+}
+
+.waybillSummary {
+  margin-top: 10px;
+}
+
+.waybillSignatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40mm;
+  margin-top: 24mm;
+}
+
+.waybillSignatures div {
+  display: grid;
+  gap: 8px;
+}
+
+.waybillSignatures span {
+  color: #000;
+}
+
+.reportDocumentRow td {
+  background: #233a9f !important;
+  color: #ffffff !important;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.reportProductRow td {
+  background: #ffffff !important;
+  color: #111111 !important;
+  font-weight: 500;
+}
+
+.reportProductRow td:nth-child(2) {
+  font-weight: 800;
+}
+
+.printHeadMain th,
+.printHeadSub th {
+  background: #c9c9c9 !important;
+  color: #111111 !important;
+  font-weight: 800;
+  text-align: center;
+}
+
+.returnOverlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 58%);
+  backdrop-filter: blur(5px);
+}
+
+.returnModal {
+  width: min(100%, 500px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 28px 80px rgb(15 23 42 / 28%);
+  padding: 24px;
+}
+
+.returnModal header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.returnModal header div {
+  display: grid;
+  gap: 5px;
+}
+
+.returnModal header strong {
+  color: var(--text);
+  font-size: 24px;
+}
+
+.returnModal header span,
+.returnModalSummary span {
+  color: var(--muted);
+}
+
+.returnModal header > button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.returnModalSummary {
+  display: grid;
+  gap: 6px;
+  margin: 22px 0;
+  border-radius: 18px;
+  background: #fff1f1;
+  padding: 18px;
+}
+
+.returnModalSummary strong {
+  color: #b42318;
+  font-size: 28px;
+}
+
+.returnModalActions {
+  display: grid;
+  gap: 10px;
+}
+
+.returnModalActions button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+
+.returnModalActions .returnDocumentButton {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  color: var(--muted);
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+  .filters,
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tabs,
+  .filters,
+  .productFilter,
+  .docPeople,
+  .meta,
+  .totals {
+    grid-template-columns: 1fr;
+  }
+
+  .period > div,
+  .period section {
+    flex-wrap: wrap;
+  }
+
+  .documentCard footer,
+  .documentActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media print {
+  .page {
+    overflow: visible !important;
+  }
+
+  .page > :not(.printReport) {
+    display: none !important;
+  }
+
+  .page {
+    display: block !important;
+    width: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .printReport {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: white;
+    color: black;
+  }
+
+  .reportPrintReport {
+    overflow: visible;
+  }
+
+  .reportPrintReport .printSheet {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .reportPanel {
+    display: none !important;
+  }
+
+  .printSheet table,
+  .waybillSheet table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 8.5px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .printSheet thead,
+  .printSheet tfoot {
+    display: table-row-group;
+  }
+
+  .printSheet th,
+  .printSheet td,
+  .waybillSheet th,
+  .waybillSheet td {
+    border: 1px solid #000;
+    padding: 4px 3px;
+    font-size: 8.5px;
+    line-height: 1.15;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .waybillSheet h1,
+  .printSheet h1 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .waybillSheet p,
+  .printSheet p {
+    margin: 0 0 8px;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 7mm;
+  }
+}
