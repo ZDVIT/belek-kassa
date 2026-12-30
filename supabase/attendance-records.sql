@@ -56,4 +56,4 @@ revoke all on table public.crm_attendance_records from anon, authenticated;
 grant select, insert, update, delete on table public.crm_attendance_records to service_role;
 
 comment on table public.crm_attendance_records is
-  'Persistent ORDO CRM attendance shifts. Accessed only by the CRM backend with the Supabase service role.';
+  'Persistent Belek Kassa attendance shifts. Accessed only by the CRM backend with the Supabase service role.';

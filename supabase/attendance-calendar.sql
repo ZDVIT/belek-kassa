@@ -32,4 +32,4 @@ revoke all on table public.crm_attendance_calendar from anon, authenticated;
 grant select, insert, update, delete on table public.crm_attendance_calendar to service_role;
 
 comment on table public.crm_attendance_calendar is
-  'ORDO CRM attendance day marks, including holidays, leave, absence, short days and delivery overtime.';
+  'Belek Kassa attendance day marks, including holidays, leave, absence, short days and delivery overtime.';

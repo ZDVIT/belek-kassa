@@ -26,4 +26,4 @@ revoke all on table public.crm_employee_payments from anon, authenticated;
 grant select, insert, update, delete on table public.crm_employee_payments to service_role;
 
 comment on table public.crm_employee_payments is
-  'Confirmed employee advance and salary payments recorded by ORDO CRM managers.';
+  'Confirmed employee advance and salary payments recorded by Belek Kassa managers.';
